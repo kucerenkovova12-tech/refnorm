@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Отчёт о нормализации справочника</title>
+  <style>
+    :root { --bg:#f4f6f8; --card:#fff; --ink:#1f2933; --muted:#69707a;
+            --accent:#2e5266; }
+    * { box-sizing: border-box; }
+    body { font-family:"Segoe UI",Roboto,Arial,sans-serif; margin:0;
+           background:var(--bg); color:var(--ink); line-height:1.5; }
+    header { background:linear-gradient(135deg,#2e5266,#52739a); color:#fff;
+             padding:30px 40px; }
+    header h1 { margin:0 0 6px; font-size:23px; }
+    header .meta { font-size:13px; opacity:.8; }
+    main { padding:26px 40px 60px; max-width:1080px; margin:0 auto; }
+    .cards { display:flex; gap:14px; flex-wrap:wrap; margin-bottom:26px; }
+    .card { flex:1 1 150px; background:var(--card); border-radius:10px;
+            padding:16px; box-shadow:0 1px 3px rgba(0,0,0,.08); text-align:center; }
+    .card .num { font-size:27px; font-weight:700; color:var(--accent); }
+    .card .lbl { font-size:12.5px; color:var(--muted); margin-top:4px; }
+    h2 { font-size:18px; border-bottom:2px solid #e2e6ea; padding-bottom:7px;
+         margin-top:30px; }
+    table { width:100%; border-collapse:collapse; font-size:13.5px; }
+    th,td { text-align:left; padding:7px 10px; border-bottom:1px solid #e8ebef; }
+    th { background:#eef2f5; }
+    .cluster { background:var(--card); border-radius:10px; padding:14px 18px;
+               margin-bottom:12px; box-shadow:0 1px 3px rgba(0,0,0,.06);
+               border-left:5px solid var(--accent); }
+    .cluster .canon { font-weight:700; }
+    .cluster .size { float:right; background:var(--accent); color:#fff;
+                     font-size:12px; padding:2px 9px; border-radius:999px; }
+    .member { color:var(--muted); font-size:13px; padding:2px 0 2px 14px; }
+    .metrics td.v { font-weight:700; color:var(--accent); }
+    footer { text-align:center; color:var(--muted); font-size:12px; padding:20px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Отчёт о нормализации справочника</h1>
+    <div class="meta">Сформирован: {{ generated_at }} &nbsp;•&nbsp; refnorm 1.0</div>
+  </header>
+  <main>
+    <div class="cards">
+      <div class="card"><div class="num">{{ stats.total_records }}</div>
+        <div class="lbl">Всего записей</div></div>
+      <div class="card"><div class="num">{{ stats.clusters }}</div>
+        <div class="lbl">Уникальных сущностей</div></div>
+      <div class="card"><div class="num">{{ stats.duplicate_clusters }}</div>
+        <div class="lbl">Групп дубликатов</div></div>
+      <div class="card"><div class="num">{{ stats.duplicates_removed }}</div>
+        <div class="lbl">Дубликатов устранено</div></div>
+      <div class="card"><div class="num">{{ stats.reduction_pct }}%</div>
+        <div class="lbl">Сокращение объёма</div></div>
+    </div>
+
+    {% if metrics %}
+    <h2>Качество дедупликации (по эталону)</h2>
+    <table class="metrics">
+      <tr><th>Precision</th><th>Recall</th><th>F1</th>
+          <th>TP</th><th>FP</th><th>FN</th></tr>
+      <tr><td class="v">{{ metrics.precision }}</td>
+          <td class="v">{{ metrics.recall }}</td>
+          <td class="v">{{ metrics.f1 }}</td>
+          <td>{{ metrics.tp }}</td><td>{{ metrics.fp }}</td>
+          <td>{{ metrics.fn }}</td></tr>
+    </table>
+    {% endif %}
+
+    {% if coeffs %}
+    <h2>Веса признаков модели</h2>
+    <table>
+      <tr><th>Признак</th><th>Вес</th></tr>
+      {% for name, w in coeffs %}
+      <tr><td>{{ name }}</td><td>{{ "%.3f"|format(w) }}</td></tr>
+      {% endfor %}
+    </table>
+    {% endif %}
+
+    <h2>Найденные группы дубликатов</h2>
+    {% if clusters %}
+      {% for c in clusters %}
+      <div class="cluster">
+        <span class="size">{{ c.size }} записи</span>
+        <div class="canon">✓ {{ c.canonical }}</div>
+        {% for m in c.members %}
+        <div class="member">• {{ m }}</div>
+        {% endfor %}
+      </div>
+      {% endfor %}
+    {% else %}
+      <p>Дубликаты не обнаружены.</p>
+    {% endif %}
+  </main>
+  <footer>
+    Сгенерировано refnorm — модуль нормализации справочников (курсовой проект,
+    вариант 17).
+  </footer>
+</body>
+</html>
