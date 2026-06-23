@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+env/
+
+# Тесты и покрытие
+.pytest_cache/
+.coverage
+htmlcov/
+coverage.xml
+
+# Артефакты
+reports/
+*.joblib
+*.tmp.html
+
+# Линтеры / безопасность
+.ruff_cache/
+bandit-report.json
+
+# IDE / ОС
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

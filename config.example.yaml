@@ -1,0 +1,11 @@
+# Пример конфигурации нормализации для refnorm.
+# Запуск: refnorm normalize data.csv --column name --config config.example.yaml
+# (значения CLI имеют приоритет над файлом)
+
+column: "value"            # колонка с нормализуемым наименованием
+dup_threshold: 0.75        # порог вероятности модели для пары-дубликата [0..1]
+block_prefix: 4            # длина префикса ключа блокировки
+min_block_similarity: 70.0 # отсечка кандидатов по быстрому сходству, %
+expand_abbreviations: true # раскрывать сокращения (ООО, ОАО, ул., ...)
+transliterate: true        # заменять латинские омоглифы на кириллицу
+random_seed: 42            # зерно ГПСЧ (воспроизводимость)

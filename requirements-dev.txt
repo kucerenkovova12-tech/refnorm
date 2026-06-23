@@ -1,0 +1,7 @@
+-r requirements.txt
+pytest>=8.0
+pytest-cov>=4.1
+ruff>=0.4
+bandit>=1.7
+pip-audit>=2.7
+matplotlib>=3.7
