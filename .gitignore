@@ -29,3 +29,6 @@ bandit-report.json
 .vscode/
 .DS_Store
 Thumbs.db
+
+# Office (временные lock-файлы Word)
+~$*
