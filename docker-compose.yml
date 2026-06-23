@@ -1,0 +1,17 @@
+# Запуск модуля нормализации в контейнере.
+#   docker compose run --rm refnorm demo --html /reports/demo.html
+#   docker compose run --rm refnorm normalize /data/ref.csv --column name \
+#       --csv /reports/out.csv
+#
+# Каталог ./reports монтируется для выгрузки отчётов, ./examples — как вход.
+
+services:
+  refnorm:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: refnorm:latest
+    volumes:
+      - ./reports:/reports
+      - ./examples:/data:ro
+    # команду передавайте через `docker compose run`, см. шапку файла.
